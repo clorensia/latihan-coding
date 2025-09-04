@@ -70,18 +70,18 @@ let tidakHujan = true;
 // console.log(reverseArray(input))
 
 
-// let BMI = 30;
-// let obesity = true;
+let BMI = 30;
 
-// if (BMI <= 18.5 && "obesity" ) {
-//   console.log(Underweight)
-// } else if(18.5 >= BMI <= 24.9 ) {
-//   console.log("Normal")
-// } else if (25 >= BMI >= 29.9) {
-//   console.log("overweight")
-// } else {
-//   console.log("obesity")
-// }
+if (BMI < 18.5) {
+  console.log("Underweight");
+} else if (BMI <= 24.9) { // Sudah pasti >= 18.5
+  console.log("Normal");
+} else if (BMI <= 29.9) { // Sudah pasti >= 25
+  console.log("Overweight");
+} else {
+  console.log("Obesity");
+}
+
 // let input = [1, 4, 6, 7]
 // function reverseArr(arr){
 //     for(let i = 3; i >= 0; i-- ){
@@ -97,11 +97,11 @@ let tidakHujan = true;
 // let reversed = numbers.reverse(); // Balik tanpa ubah array asli
 // let hasilTambah = reversed.map(numbers => numbers + 3);
 
-let input = [3, 2, 4, 1, 5]
-function reversed(arr) {
-    for (let i = 4; i >= 0; i--) {
-        const a = arr[i]
-        console.log(a + 3)
-    }
-}
-console.log(reversed)
+// let input = [3, 2, 4, 1, 5]
+// function reversed(arr) {
+//     for (let i = 4; i >= 0; i--) {
+//         const a = arr[i]
+//         console.log(a + 3)
+//     }
+// }
+// console.log(reversed)
