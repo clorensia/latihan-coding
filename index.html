@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arunika — Beranda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Modern Design System - Arunika */
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f8f9fa;
+      --border: #e9ecef;
+      --ink: #212529;
+      --muted: #6c757d;
+      --accent: #6366f1; /* Indigo */
+      --accent-light: #818cf8;
+      --accent-dark: #4f46e5;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #121212;
+      --surface: #1e1e1e;
+      --surface-alt: #2d2d2d;
+      --border: #374151;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #818cf8;
+      --accent-light: #a5b4fc;
+      --accent-dark: #6366f1;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.5em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Typography */
+    .h1 { font-size: 3rem; }
+    .h2 { font-size: 2.25rem; }
+    .h3 { font-size: 1.75rem; }
+    .h4 { font-size: 1.5rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-base { font-size: 1rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.75rem; }
+
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 6rem 0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      border: 1px solid var(--border);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card.pad {
+      padding: 2rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Navigation Rail */
+    .nav-rail {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      width: 80px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 2rem 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rail-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 0.5rem;
+      border-radius: var(--radius);
+      width: 100%;
+      text-align: center;
+      transition: var(--transition);
+      color: var(--muted);
+    }
+
+    .rail-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .rail-btn.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .rail-btn .ico {
+      font-size: 1.5rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-btn .lbl {
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      background: var(--surface);
+      border-radius: 9999px;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      z-index: 100;
+    }
+
+    .theme-toggle-btn {
+      width: 40px;
+      height: 24px;
+      background: var(--border);
+      border-radius: 9999px;
+      position: relative;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .theme-toggle-btn::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: white;
+      top: 2px;
+      left: 2px;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .theme-toggle-btn::before {
+      transform: translateX(16px);
+      background: var(--accent);
+    }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-accent {
+      background: var(--accent);
+      color: white;
+    }
+
+    .badge-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .badge-warning {
+      background: var(--warning);
+      color: white;
+    }
+
+    /* Price Cards */
+    .price-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .price-card.featured {
+      transform: scale(1.05);
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--accent);
+      position: relative;
+    }
+
+    .price-card.featured::before {
+      content: 'POPULAR';
+      position: absolute;
+      top: -1rem;
+      right: 1rem;
+      background: var(--accent);
+      color: white;
+      padding: 0.25rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Progress Bar */
+    .progress {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .progress-inner {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border-radius: 9999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .chip {
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* Score Bubbles */
+    .score-bubbles {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+
+    .score-bubble {
+      min-width: 80px;
+      height: 80px;
+      border-radius: 9999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .score-bubble .num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .score-bubble .lab {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .h1 { font-size: 2.5rem; }
+      .h2 { font-size: 2rem; }
+      .nav-rail {
+        width: 60px;
+        padding: 1rem 0;
+      }
+      .section {
+        padding: 4rem 0;
+      }
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-rail {
+        top: auto;
+        bottom: 0;
+        height: 60px;
+        width: 100%;
+        flex-direction: row;
+        padding: 0;
+        border-right: none;
+        border-top: 1px solid var(--border);
+      }
+      .rail-btn {
+        flex-direction: row;
+        padding: 1rem;
+        gap: 0.5rem;
+      }
+      .rail-btn .lbl {
+        font-size: 0.875rem;
+      }
+      .theme-toggle {
+        top: 1rem;
+        right: 50%;
+        transform: translateX(50%);
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fadeInUp {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--surface-alt);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-dark);
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" aria-label="Theme toggle">
+    <span class="emoji">🌞</span>
+    <div class="theme-toggle-btn" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle theme"></div>
+    <span class="emoji">🌙</span>
+  </div>
+
+  <!-- Navigation Rail -->
+  <nav class="nav-rail" aria-label="Navigasi">
+    <div class="rail-card">
+      <a class="rail-btn active" href="#home"><span class="ico">🏠</span><span class="lbl">Home</span></a>
+      <a class="rail-btn" href="#skill"><span class="ico">🧭</span><span class="lbl">Skill</span></a>
+      <a class="rail-btn" href="#lab"><span class="ico">🧪</span><span class="lbl">Lab</span></a>
+      <a class="rail-btn" href="#login"><span class="ico">👤</span><span class="lbl">Account</span></a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section id="home" class="section">
+      <div class="card pad animate-fadeInUp">
+        <h1 class="h1" style="background: linear-gradient(135deg, var(--accent), var(--accent-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Jika Karir Adalah Musik, Apa Playlist‑mu?</h1>
+        <p class="text-lg" style="max-width: 600px; color: var(--muted);">Berhenti menebak‑nebak. Analisis AI kami membantu menemukan “genre” karirmu.</p>
+        <div style="margin-top: 2rem;">
+          <a class="btn btn-primary" href="#skill">Temukan Playlist Karirmu →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+      <div class="card pad">
+        <h2 class="h2" style="text-align: center;">Bukan Sekadar Tes, Tapi Strategi Karir Personalmu</h2>
+        <p class="text-lg" style="text-align: center; color: var(--muted);">Kejelasan, bukan keraguan.</p>
+        <div class="feature-grid">
+          <article class="card pad">
+            <div class="badge badge-accent">Personalized AI</div>
+            <h3 class="h4" style="margin: 1rem 0 0.5rem;">Kenali potensi dan gap skill paling berdampak.</h3>
+            <p class="text-sm" style="color: var(--muted);">Empatik • Afirmatif</p>
+          </article>
+          <article class="card pad">
+            <div class="badge badge-success">Career Roadmap</div>
+            <h3 class="h4" style="margin: 1rem 0 0.5rem;">Peta langkah terukur, ritme belajarmu.</h3>
+            <p class="text-sm" style="color: var(--muted);">Terstruktur</p>
+          </article>
+          <article class="card pad">
+            <div class="badge badge-warning">Career Connector</div>
+            <h3 class="h4" style="margin: 1rem 0 0.5rem;">Terhubung ke peluang & komunitas pendukung.</h3>
+            <p class="text-sm" style="color: var(--muted);">Inklusif</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section">
+      <div class="card pad">
+        <h2 class="h2" style="text-align: center;">Pilih Paketmu</h2>
+        <div class="price-cards">
+          <div class="card pad">
+            <div class="text-sm" style="color: var(--muted);">Free • Membership</div>
+            <div style="font-size: 2rem; font-weight: 700; margin: 1rem 0 2rem; color: var(--ink);">Rp.0,-</div>
+            <ul class="text-sm" style="color: var(--muted); margin-bottom: 2rem; line-height: 2;">
+              <li style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--success);">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Career Connector
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--success);">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Skill Match
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--success);">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Roadmap (ringkas)
+              </li>
+            </ul>
+            <a class="btn btn-secondary btn-block" href="#login">Choose Plan</a>
+          </div>
+          <div class="card pad price-card featured">
+            <div class="text-sm" style="color: var(--accent);">Yearly Plan • Membership</div>
+            <div style="font-size: 2rem; font-weight: 700; margin: 1rem 0 2rem; color: var(--accent);">Rp.150.000,- /year</div>
+            <ul class="text-sm" style="color: var(--muted); margin-bottom: 2rem; line-height: 2;">
+              <li style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--accent);">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Career Connector
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--accent);">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Skill Match
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--accent);">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Roadmap (penuh)
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--accent);">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Job Match prioritas
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--accent);">
+                  <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Chatbot AI
+              </li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#login">Choose Plan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">© 2025 Arunika. Platform karir masa depan.</div>
+  </main>
+
+  <script>
+    // Theme Toggle Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const themeToggle = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      
+      // Check for saved theme preference or use default
+      const savedTheme = localStorage.getItem('arunika_theme') || 'light';
+      root.setAttribute('data-theme', savedTheme);
+      
+      // Set initial toggle position
+      if (savedTheme === 'dark') {
+        themeToggle.classList.add('active');
+      }
+      
+      // Toggle theme function
+      function toggleTheme() {
+        const currentTheme = root.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        root.setAttribute('data-theme', newTheme);
+        localStorage.setItem('arunika_theme', newTheme);
+        
+        if (newTheme === 'dark') {
+          themeToggle.classList.add('active');
+        } else {
+          themeToggle.classList.remove('active');
+        }
+      }
+      
+      // Add click event listener
+      themeToggle.addEventListener('click', toggleTheme);
+      
+      // Also allow keyboard interaction
+      themeToggle.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleTheme();
+        }
+      });
+      
+      // Smooth scroll for navigation
+      document.querySelectorAll('.rail-btn').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Remove active class from all buttons
+          document.querySelectorAll('.rail-btn').forEach(btn => {
+            btn.classList.remove('active');
+          });
+          
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          // Get target section
+          const targetId = this.getAttribute('href').substring(1);
+          const targetSection = document.getElementById(targetId);
+          
+          if (targetSection) {
+            window.scrollTo({
+              top: targetSection.offsetTop - 100,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+      
+      // Add animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-fadeInUp');
+          }
+        });
+      }, observerOptions);
+      
+      // Observe all sections
+      document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+      });
+    });
+  </script>
+</body>
+</html>
